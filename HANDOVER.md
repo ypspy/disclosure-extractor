@@ -3,13 +3,14 @@
 - 작성: 2026-11-24 CET(UTC+1), 조율 담당(Mr. Vegetable) executor. 기준 브랜치 `handover` @ `cf9afbfa` (base `feat/standard-extractors` `d4e7bae9`).
 - 갱신: 2026-11-25 KST(UTC+9), 조율 담당(Mr. Vegetable) executor. 갱신 브랜치 `handover-update-20261125`(base `feat/standard-extractors` `374cad91`). LAPTOP-YS가 응답해 2.2절을 읽기 전용 점검 결과로 바꾸고, 11/24 이후 바뀐 PR·봇 상태를 반영했다. 이번 갱신에서 새로 확인한 것은 [확인됨 11/25]로 적었다. 그 밖의 [확인됨]은 11/24 작성 때 확인한 값이다.
 - 11/24 초안은 quality-updates #187, dart-wrapper #21, disclosure-extractor #14로 각 기본 브랜치에 squash 머지됐다(2026-11-24 12:35~12:36 KST). 이 갱신본은 별도 PR이며 머지는 윤석님 검토·승인 후.
+- 정정: 2026-12-25, Claude. 11/25 갱신 뒤 바뀐 사실만 고쳤다. DECISIONS PR 3건(QU #189, DW #22, DE #15) 머지, `DECISIONS.md` 1절만 유지, `COMMON_DECISIONS.md` 제외, GrokBot **deprecated**(QU `HANDOVER.md` 11/27 기록). 이번에 확인한 것은 [확인됨 12/25]로 적었다. **LAPTOP-YS·봇 박스는 다시 확인하지 않았으므로** 2.2·2.3절과 예약 작업·DB 수치는 11/25 이전 값이다.
 - 표기: [확인됨] 이번 작성에서 직접 확인 / [추정] 기록·봇 보고에 있으나 이번에 재확인 안 함 / [확인 불가] 근거를 찾지 못함 / [접근 불가] 접근 경로 없음(11/24 작성 당시 LAPTOP-YS 오프라인 등).
 - 비밀값(토큰·키·비밀번호·환경변수 값)은 적지 않았다. 이름만 적었다.
 - 자매 문서: `ypspy/quality-updates` `HANDOVER.md`, `ypspy/dart-wrapper` `HANDOVER.md` (2·4·9절은 세 문서 공통).
 
 ## 1. 프로젝트 목적과 현재 상태
 
-disclosure-extractor(패키지 이름 `dart-hybrid-parser`, 모듈 `dart_parser`)는 비정형 DART 공시 HTML에서 `API Fetch → HTML·표 정규화 → 앵커 규칙 엔진 → 검증 → SLM fallback` 순서로 구조화 데이터를 뽑는 파서이며, 첫 과제는 감사보고서 `standard` 항목(12묶음)이다 [확인됨: `README.md`, `AGENTS.md`]. 2026-11-01 결정으로 골드 검증·개량 대상 추출기가 dart-wrapper v19에서 이 저장소로 바뀌었고, 골드 검수 도구(Gold Desk, `src/dart_parser/gold/`)가 들어 있다 [확인됨: `HANDOFF.md` 머리말]. 작업 기본 브랜치 `feat/standard-extractors`는 `374cad91`(#14 `HANDOVER.md`, 2026-11-24 머지)이고 마지막 코드 변경은 `d4e7bae9`(#13, issue #8 해결)이다. 열린 PR은 #15(DECISIONS.md) 1건이다 [확인됨 11/25]. 골드 표본 446건이 LAPTOP-YS `gold.db`에 있고 labels·captures는 0건이며 [확인됨 11/25: 랩탑 읽기 전용], W1 캡처는 윤석님 12월 복귀 후로 미뤄졌다 [추정: `/workspace/proposals/gold-ingest/w1-desk-restart-20261121-CT.md`, `Zucchini.md` §3].
+disclosure-extractor(패키지 이름 `dart-hybrid-parser`, 모듈 `dart_parser`)는 비정형 DART 공시 HTML에서 `API Fetch → HTML·표 정규화 → 앵커 규칙 엔진 → 검증 → SLM fallback` 순서로 구조화 데이터를 뽑는 파서이며, 첫 과제는 감사보고서 `standard` 항목(12묶음)이다 [확인됨: `README.md`, `AGENTS.md`]. 2026-11-01 결정으로 골드 검증·개량 대상 추출기가 dart-wrapper v19에서 이 저장소로 바뀌었고, 골드 검수 도구(Gold Desk, `src/dart_parser/gold/`)가 들어 있다 [확인됨: `HANDOFF.md` 머리말]. 작업 기본 브랜치 `feat/standard-extractors`는 `374cad91`(#14 `HANDOVER.md`, 2026-11-24 머지)이고 마지막 코드 변경은 `d4e7bae9`(#13, issue #8 해결)이다. 이후 #15(DECISIONS.md)가 `91be7e42`로 머지됐고, 이 갱신 PR을 빼면 열린 PR은 없다 [확인됨 12/25]. 골드 표본 446건이 LAPTOP-YS `gold.db`에 있고 labels·captures는 0건이며 [확인됨 11/25: 랩탑 읽기 전용], W1 캡처는 윤석님 12월 복귀 후로 미뤄졌다 [추정: `/workspace/proposals/gold-ingest/w1-desk-restart-20261121-CT.md`, `Zucchini.md` §3].
 
 ## 2. 자료 위치 지도
 
@@ -26,7 +27,7 @@ disclosure-extractor(패키지 이름 `dart-hybrid-parser`, 모듈 `dart_parser`
 | `ypspy/review-kit` | PRIVATE | `main` | 독립 리뷰어(클라우드 에이전트) 규칙·스킬. 9절 참고 | [확인됨] `git ls-remote` main = `e124cd3893c4fb7cd56b20252ef37f9c4dbb509b` |
 | `ypspy/my-obsidian-vault` | PRIVATE | — | 리타이어한 이전 볼트. 삭제·아카이브는 윤석님 확인 필요 | [확인됨] 목록 / [추정] 상태는 `wiki/bot-operations.md` 2026-11-05 기록 |
 
-세 대상 저장소의 `handover` 브랜치(2026-11-25 KST): quality-updates `d269d795`(PR #189 열림, base `main`), dart-wrapper `48762aab`(PR #22 열림, base `master`), disclosure-extractor `f700c39e`(PR #15 열림, base `feat/standard-extractors`). 셋 다 기본 브랜치를 일반 merge 커밋으로 받은 뒤(QU `399885b9`, DW `f7f4499`, DE `fd1561b`) DECISIONS.md 정리 커밋을 얹은 상태로, 기본 브랜치보다 뒤처진 커밋은 없다(앞선 커밋 QU 5, DW 4, DE 4). 11/24 초안의 `.gitignore`·`.env.example`·`HANDOVER.md`는 #187/#21/#14로 기본 브랜치에 들어갔다. 이 갱신본은 열린 PR과 섞이지 않게 `handover-update-20261125` 브랜치에서 올린다. [확인됨 11/25] `git rev-list --left-right --count`, `gh pr list`, `gh pr view`
+세 대상 저장소의 `handover` 브랜치에서 올린 DECISIONS PR은 2026-11-25(UTC)에 모두 머지됐다: quality-updates #189 `3d55bcce`, dart-wrapper #22 `822778bb`, disclosure-extractor #15 `91be7e42` [확인됨 12/25]. 아래는 머지 전 2026-11-25 KST 기록이다: quality-updates `d269d795`(base `main`), dart-wrapper `48762aab`(base `master`), disclosure-extractor `f700c39e`(base `feat/standard-extractors`). 셋 다 기본 브랜치를 일반 merge 커밋으로 받은 뒤(QU `399885b9`, DW `f7f4499`, DE `fd1561b`) DECISIONS.md 정리 커밋을 얹은 상태로, 기본 브랜치보다 뒤처진 커밋은 없다(앞선 커밋 QU 5, DW 4, DE 4). 11/24 초안의 `.gitignore`·`.env.example`·`HANDOVER.md`는 #187/#21/#14로 기본 브랜치에 들어갔다. 이 갱신본은 열린 PR과 섞이지 않게 `handover-update-20261125` 브랜치에서 올린다. [확인됨 11/25] `git rev-list --left-right --count`, `gh pr list`, `gh pr view`
 
 ### 2.2 로컬 폴더 — LAPTOP-YS (Windows, 윤석님 노트북)
 
@@ -88,7 +89,7 @@ disclosure-extractor(패키지 이름 `dart-hybrid-parser`, 모듈 `dart_parser`
 | 경로 | 용도 | 근거 |
 |---|---|---|
 | `/workspace/handover-repos/<repo>` | 이 HANDOVER.md를 고친 clone(`handover`, `handover-update-20261125` 브랜치) | [확인됨 11/25] |
-| `/workspace/handover-repos/quality-updates/COMMON_DECISIONS.md` (`handover` 브랜치, PR #189) | 공통 결정 모음 156항목(1. 공통 92, 2. 세 저장소 밖 30, 3. 여러 프로젝트 섞임 11, 4. 프로젝트 불명 23). 위치는 임시이며 최종 위치는 윤석님 결정 대기 | [확인됨 11/25] 항목 수 직접 셈 |
+| (제외됨) `COMMON_DECISIONS.md` | QU #189 머지 과정에서 제외. 공통·미분류 결정은 저장소에 두지 않으며, 필요하면 원본 대화 기록에서 다시 추출한다 | [확인됨 12/25] QU `main`에 파일 없음, `DECISIONS.md` 머리말 |
 | `/workspace/quality-updates`, `/workspace/repos/dart-wrapper`, `/workspace/disclosure-extractor-pr11`, `/workspace/qu-*`, `/workspace/wt*` 등 | 봇 작업용 clone·worktree(여러 개, 일부 detached) | [확인됨] `find / -name .git` |
 | `/workspace/decision-inbox/queue.md` | 결정 대기열(추가만, 봇 보고 한 줄씩). 554줄 | [확인됨 11/25] |
 | `/workspace/proposals/` | 계획서·실행안(`economy/team-rules-v1.md`, `cloud-migration/`, `gold-ingest/`, `qu-bf2000/`, `team-ops-5-actions-20261122.md`) | [확인됨] |
@@ -156,12 +157,14 @@ ruff check .
 
 ## 4. 봇별 역할 분담
 
+**GrokBot은 2026-11-27에 deprecated되어 앞으로 쓰지 않는다**(quality-updates `HANDOVER.md` 기록). 이 절의 역할·루틴·담당은 11/25까지의 이력이며 현행 배정이 아니다. [확인됨 12/25: QU `HANDOVER.md`]
+
 조직 근거: `ypspy/obsidian-vault` `wiki/bot-operations.md`(2026-11-11 확정 조직, 마지막 갱신 2026-11-16), `/workspace/reports/team-diagnosis-20261122.md` §2. 2026-11-16에 Mr. Strawberry(홍보·세일즈)는 조직에서 빠졌다. [확인됨: 두 파일]
 봇 보고서: `/workspace/handover/bot-reports/<봇>.md` — 6개 모두 수신(Cabbage, Mint, Seaweed, Zucchini, Rice, Kale; 2026-11-24 02:36~02:42 CET). 보고서 안의 [확인됨]은 그 봇이 작성 시점에 확인했다는 뜻이며, 이 문서에서 다시 확인한 것은 따로 적었다.
 
 | 봇 | 역할 | 담당 파일·모듈 | 지금까지 한 일 (근거) | 보고 |
 |---|---|---|---|---|
-| Mr. Vegetable · 조율 담당 | 조율만. 결정 대기함, 브리핑, 봇 지시, 독립 검토 띄우기, 머지 실행(윤석님 결정 후) | `/workspace/decision-inbox/queue.md`, `/workspace/proposals/`, `/workspace/prompts/`, `/workspace/reviews/state/` | 세 저장소 `handover` 브랜치 생성·커밋(`c8826001`, `ab74bad6`, `cf9afbfa`) [확인됨: git log]. 11/24 HANDOVER(#187·#21·#14)와 QU DECISIONS(#188) squash 머지, DECISIONS 3절 구조 PR #189·#22·#15 열림 [확인됨 11/25: `gh pr view`]. 머지 실행 예: dart-wrapper #20 `ef02eb7e`, quality-updates #153 `85b66aa4` [추정: queue.md 2026-11-20 줄] | 요청자(해당 없음) |
+| Mr. Vegetable · 조율 담당 | 조율만. 결정 대기함, 브리핑, 봇 지시, 독립 검토 띄우기, 머지 실행(윤석님 결정 후) | `/workspace/decision-inbox/queue.md`, `/workspace/proposals/`, `/workspace/prompts/`, `/workspace/reviews/state/` | 세 저장소 `handover` 브랜치 생성·커밋(`c8826001`, `ab74bad6`, `cf9afbfa`) [확인됨: git log]. 11/24 HANDOVER(#187·#21·#14)와 QU DECISIONS(#188) squash 머지, DECISIONS PR #189·#22·#15도 머지(1절만 유지) [확인됨 12/25]. 머지 실행 예: dart-wrapper #20 `ef02eb7e`, quality-updates #153 `85b66aa4` [추정: queue.md 2026-11-20 줄] | 요청자(해당 없음) |
 | Mr. Cabbage · Quality Update 담당 | `quality-updates` 구현·수집·draft PR. 비DART 원천(FSC·FSS·KASB 등) 수집·가공 | `scripts/crawl.py`, `scripts/crawler/`, `scripts/attach_sanction_minutes.py`, `scripts/lint_public_body.py`, `docs/quality-updates/`, `data/` | 최근 머지 #173~#186 [확인됨: `gh pr list --state merged`]. 2013→2000 연도 백필 중 #177(2013)·#183(2012) 머지, #184(2011)·#185(2010) draft. 루틴 `qu`, `qu-2`, `fss-b0000291` [추정: 보고서] | 수신 `Cabbage.md` |
 | Mr. Mint · 품질관리감리 담당 | 품질관리감리·제재 의결 분류와 원문 대조. **코드 구현 안 함** | `/workspace/handoff/qu-bf-<연도>/`, `/workspace/fss-review/`, `/workspace/f004/review-pr*` | 2013→2000 분류 r2 완료, F004 관련 #145~#150 머지, 주간 감리 점검(2026-11-23 신규 0) [추정: `Mint.md` §2~3] | 수신 `Mint.md` |
 | Mr. Seaweed · 데이터 추출 담당 | DART 1층 원천 수집(`dart_catalog.db` `disclosures`/`entries`/`corps`/`slice_progress`, `dart_sections.db`), DB 파일·백업 실행 | DW `packages/web-api`(수집), 랩탑 `run.ps1`·`backup.py` | D3-2015(F002 2015 365/365 complete), 공시 누계 483,710(11/20)→488,539(11/21), 여행 전 수동 백업 [추정: `Seaweed.md` §3] | 수신 `Seaweed.md` |
@@ -179,14 +182,14 @@ PR·커밋 봇 식별 규칙(앞방향만): 라벨 `bot:<봇이름>`(클라우�
 
 ## 5. 결정 기록
 
-- `DECISIONS.md`(3절 구조: 1. 이 프로젝트 결정 31, 2. 공통 결정 92, 3. 미분류 64)는 PR #15(head `handover` `f700c39e`)로 열려 있고 `feat/standard-extractors`에는 아직 없다. 머지는 윤석님 결정 대기 [확인됨 11/25: `gh pr list`, 항목 수 직접 셈].
-- 공통 결정 모음 `COMMON_DECISIONS.md`(156항목)는 quality-updates PR #189에 있다. 3절 미분류는 확정 전에는 규칙으로 쓰지 않는다.
+- `DECISIONS.md`는 PR #15(`91be7e42`)로 `feat/standard-extractors`에 머지됐다. 이 프로젝트 결정(1절) 31항목만 있다 [확인됨 12/25].
+- 공통·미분류 결정과 `COMMON_DECISIONS.md`는 의도적으로 제외했다. 필요하면 원본 대화 기록에서 다시 추출한다.
 
 ## 6. 진행 중 작업
 
 ### 6.1 열린 PR·이슈
-- 열린 PR 1건: #15 프로젝트별 DECISIONS.md(3절 구조) 추가, head `handover` `f700c39e`, base `feat/standard-extractors`, 머지 금지·윤석님 검토 대기 [확인됨 11/25]. 열린 이슈 0건 [확인됨, 11/24]. issue #8(`_hours_keys` 키 불일치)은 #13(`d4e7bae9`, "Closes #8")로 닫힘 [확인됨: PR 제목].
-- 최근 머지: #14 `374cad91`(HANDOVER.md, 2026-11-24), #13 `d4e7bae9`, #12 `bf0a2445`(카탈로그 연결 짧게), #11 `3d070581`(Desk 매핑), #10 `ef6fa5db`, #9 `0ae12e5b`, #7 `353510b3`(재캡처 일관성), #6 `5ab7fd61`, #5 `b563d0fb` [확인됨].
+- 이 갱신 PR을 빼면 열린 PR 0건 [확인됨 12/25]. 열린 이슈 0건 [확인됨, 11/24]. issue #8(`_hours_keys` 키 불일치)은 #13(`d4e7bae9`, "Closes #8")로 닫힘 [확인됨: PR 제목].
+- 최근 머지: #15 `91be7e42`(DECISIONS.md, 2026-11-25), #14 `374cad91`(HANDOVER.md, 2026-11-24), #13 `d4e7bae9`, #12 `bf0a2445`(카탈로그 연결 짧게), #11 `3d070581`(Desk 매핑), #10 `ef6fa5db`, #9 `0ae12e5b`, #7 `353510b3`(재캡처 일관성), #6 `5ab7fd61`, #5 `b563d0fb` [확인됨].
 
 ### 6.2 미완료 작업
 - W1 골드 캡처: 표본 446(blind 40, prefill 406), labels·captures 0. 캡처는 윤석님이 브라우저로 직접 [추정: `w1-desk-restart-20261121-CT.md`, `Zucchini.md` §3-1]. 11/25 랩탑 읽기: DE `gold.db` samples 446, captures 0, labels 0, SHA-256 앞 16자리 `1E603DA5093EAE41` [확인됨 11/25].
@@ -249,7 +252,7 @@ PR·커밋 봇 식별 규칙(앞방향만): 라벨 `bot:<봇이름>`(클라우�
 - Seaweed: DE `gold.db` 백업 포함안 — 근거 7절 3.
 
 ## 12. 다음에 바로 할 일 5개
-1. 윤석님이 이 갱신 PR과 열린 PR #15(DECISIONS.md)를 검토하고 머지 여부를 결정.
+1. 윤석님이 이 갱신 PR을 검토하고 머지 여부를 결정.
 2. Cursor에서 `python -m pytest`, `ruff check .` 실행(M0).
 3. 기본 브랜치를 `feat/standard-extractors`로 유지할지 결정.
 4. W1 캡처 일정 확정(`gold.db` 건수·sha는 11/25 확인됨, Desk 재기동은 윤석님 결정).
